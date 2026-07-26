@@ -1,27 +1,27 @@
+import { Route, Routes } from "react-router-dom";
+import Home from "./pages/Home/Home";
+import Movies from "./pages/Movies/Movies";
+import MovieDetail from "./pages/MovieDetail/MovieDetail";
+import Layout from "./components/Layout/Layout";
 import "./App.css";
-import React from "react";
-import { BrowserRouter, Route, Routes, Link, NavLink } from "react-router-dom";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Product from "./pages/Product";
-import NotFound from "./pages/NotFound";
-import ProductDetails from "./pages/ProductDetails";
+import Cast from "./pages/Cast/Cast";
+import Reviews from "./pages/Reviews/Reviews";
 
-export default function App() {
-  return (
-    <BrowserRouter>
-      <nav>
-        <NavLink to="/">Home</NavLink>
-        <NavLink to="/about">About</NavLink>
-        <NavLink to="/product">Product</NavLink>
-      </nav>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/product" element={<Product />} />
-        <Route path="/product/:productId" element={<ProductDetails />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </BrowserRouter>
-  );
+function App() {
+    return (
+        <>
+            <Routes>
+                <Route path="/" element={<Layout />}>
+                    <Route index element={<Home />} />
+                    <Route path="movies" element={<Movies />} />
+                    <Route path="movies/:movieId" element={<MovieDetail />}>
+                        <Route path="cast" element={<Cast />} />
+                        <Route path="reviews" element={<Reviews />} />
+                    </Route>
+                </Route>
+            </Routes>
+        </>
+    );
 }
+
+export default App;
